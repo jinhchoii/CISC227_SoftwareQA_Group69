@@ -103,3 +103,4 @@ Install the project dependencies and Playwright browser:
 ```bash
 pip install -r requirements.txt
 python -m playwright install chromium
+```
