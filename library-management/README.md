@@ -89,3 +89,17 @@ fulfilled holds, the borrower's own hold, other books' holds, a later waiting
 member, and returned loans. The existing no-hold renewal test also verifies
 the 14-day extension. Unrelated documented Step 2 defects may still fail the
 full suite; they are not suppressed or marked as expected failures.
+
+## Assignment 4: Playwright E2E Testing and Docker
+
+### Prerequisites
+
+- Python 3.11 or newer
+- Docker Desktop or Docker Engine
+- Playwright with Chromium
+
+Install the project dependencies and Playwright browser:
+
+```bash
+pip install -r requirements.txt
+python -m playwright install chromium
