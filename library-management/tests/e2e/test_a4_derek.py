@@ -1,10 +1,12 @@
+import os
 from uuid import uuid4
-
 from playwright.sync_api import Page, expect
+
+BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:5000")
 
 
 def open_members_page(page: Page) -> None:
-    page.goto("http://localhost:5000")
+    page.goto(BASE_URL)
     page.get_by_role("link", name="Members", exact=True).click()
     expect(page.get_by_role("heading", name="Members", exact=True)).to_be_visible()
 
