@@ -104,3 +104,11 @@ Install the project dependencies and Playwright browser:
 pip install -r requirements.txt
 python -m playwright install chromium
 ```
+
+### Run the E2E Tests Locally
+
+Start the Flask application:
+
+```bash
+python run.py
+```
