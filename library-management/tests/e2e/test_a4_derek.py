@@ -1,6 +1,5 @@
 import os
 from uuid import uuid4
-
 from playwright.sync_api import Page, expect
 
 BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:5000")
