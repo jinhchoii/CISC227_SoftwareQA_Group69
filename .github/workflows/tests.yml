@@ -23,5 +23,20 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
+      - name: Install Playwright Chromium
+        run: python -m playwright install --with-deps chromium
+
       - name: Run tests and check coverage
-        run: python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=90
+        env:
+          BASE_URL: http://127.0.0.1:5000
+        run: |
+          python -m flask --app run run > flask.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          if ! curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 --max-time 2 "$BASE_URL" > /dev/null; then
+            cat flask.log
+            exit 1
+          fi
+
+          python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=90
